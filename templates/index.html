@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Suite | Profile & Portfolio Clean-up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Marked Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Background Glow Elements -->
+    <div class="bg-glow blob-top-right"></div>
+    <div class="bg-glow blob-bottom-left"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">⚡</span>
+                <span class="brand-name">GH_SUITE</span>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <span class="nav-icon">📊</span> Dashboard
+                </button>
+                <button class="nav-btn" data-tab="repositories">
+                    <span class="nav-icon">📦</span> Repositories
+                </button>
+                <button class="nav-btn" data-tab="readme-editor" id="readme-nav-btn">
+                    <span class="nav-icon">📝</span> README Editor
+                </button>
+                <button class="nav-btn" data-tab="portfolio">
+                    <span class="nav-icon">✨</span> Portfolio Builder
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-badge">
+                    <img id="user-avatar" src="" alt="Avatar" class="avatar-img" style="display:none;">
+                    <div class="user-info">
+                        <p class="user-name" id="display-username">Loading...</p>
+                        <span class="user-status">API Connected</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Loading Indicator -->
+            <div id="global-loader" class="loader-overlay">
+                <div class="spinner"></div>
+                <p>Syncing with GitHub API...</p>
+            </div>
+
+            <!-- TAB 1: DASHBOARD -->
+            <section id="tab-dashboard" class="tab-panel active">
+                <div class="panel-header">
+                    <h1>Dashboard Overview</h1>
+                    <p class="subtitle">Quick metrics and status of your GitHub profile cleanup.</p>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <span class="metric-label">Total Repositories</span>
+                            <h3 class="metric-val" id="stat-total-repos">-</h3>
+                        </div>
+                        <span class="metric-icon">📦</span>
+                    </div>
+                    <div class="metric-card warning">
+                        <div class="metric-info">
+                            <span class="metric-label">Secrets Flagged</span>
+                            <h3 class="metric-val" id="stat-secrets-flagged">-</h3>
+                        </div>
+                        <span class="metric-icon">⚠️</span>
+                    </div>
+                    <div class="metric-card success">
+                        <div class="metric-info">
+                            <span class="metric-label">README Coverage</span>
+                            <h3 class="metric-val" id="stat-readme-pct">-</h3>
+                        </div>
+                        <span class="metric-icon">📝</span>
+                    </div>
+                    <div class="metric-card info">
+                        <div class="metric-info">
+                            <span class="metric-label">UI Screenshots</span>
+                            <h3 class="metric-val" id="stat-screenshots">-</h3>
+                        </div>
+                        <span class="metric-icon">📷</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-details-grid">
+                    <!-- Scanner Alert Status -->
+                    <div class="glass-card panel-item">
+                        <h3 class="card-title">Security & Integrity Check</h3>
+                        <div class="status-summary-list" id="scan-status-summary">
+                            <p class="muted-text">Fetch repositories to run automated checks.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="glass-card panel-item">
+                        <h3 class="card-title">Quick Actions Guide</h3>
+                        <ul class="guide-list">
+                            <li>
+                                <span class="guide-num">1</span>
+                                <div>
+                                    <h4>Audit Secrets</h4>
+                                    <p>Go to Repositories and click "Scan" on any repo to audit for leaked API keys or credentials.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="guide-num">2</span>
+                                <div>
+                                    <h4>Enhance READMEs</h4>
+                                    <p>Open the README editor, draft clear explanations of your work, and commit changes instantly.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="guide-num">3</span>
+                                <div>
+                                    <h4>Capture App Previews</h4>
+                                    <p>Input website URLs for live apps to generate automated screenshots for your showcase.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: REPOSITORIES -->
+            <section id="tab-repositories" class="tab-panel">
+                <div class="panel-header">
+                    <h1>Repository Audit Manager</h1>
+                    <p class="subtitle">Scan source code, capture live preview screenshots, and trigger document edits.</p>
+                </div>
+                <div class="repos-grid" id="repos-container">
+                    <!-- Dynamic Repo Cards Inject Here -->
+                </div>
+            </section>
+
+            <!-- TAB 3: README EDITOR -->
+            <section id="tab-readme-editor" class="tab-panel">
+                <div class="panel-header">
+                    <h1>Interactive README Editor</h1>
+                    <p class="subtitle">Draft your repository documentation in Markdown with a live styled preview. Commit changes directly to GitHub.</p>
+                </div>
+                <div class="glass-card readme-selector-card">
+                    <label for="readme-repo-select" class="form-label">Select Repository to Edit:</label>
+                    <select id="readme-repo-select" class="form-select">
+                        <option value="">-- Choose a Repository --</option>
+                    </select>
+                </div>
+                
+                <div class="editor-workspace" id="editor-workspace-container" style="display: none;">
+                    <div class="editor-pane">
+                        <div class="pane-header">
+                            <span>Markdown Editor</span>
+                            <button class="btn btn-sm btn-primary" id="readme-commit-btn">Commit Changes</button>
+                        </div>
+                        <textarea id="readme-textarea" placeholder="# Repository Name&#10;&#10;Write descriptions and setup steps here..."></textarea>
+                    </div>
+                    <div class="preview-pane">
+                        <div class="pane-header">Live Preview</div>
+                        <div class="preview-content markdown-body" id="readme-preview"></div>
+                    </div>
+                </div>
+                <div class="empty-state" id="editor-empty-state">
+                    <span class="empty-icon">📂</span>
+                    <h3>No Repository Selected</h3>
+                    <p>Select a repository from the list above or from the Repositories tab to begin editing its README.md.</p>
+                </div>
+            </section>
+
+            <!-- TAB 4: PORTFOLIO BUILDER -->
+            <section id="tab-portfolio" class="tab-panel">
+                <div class="panel-header">
+                    <h1>Developer Portfolio Builder</h1>
+                    <p class="subtitle">Package your polished repositories into a stunning, responsive static portfolio website.</p>
+                </div>
+                <div class="portfolio-builder-layout">
+                    <!-- Builder Configuration Form -->
+                    <div class="glass-card portfolio-form-card">
+                        <h3 class="card-title">Portfolio Configurations</h3>
+                        <form id="portfolio-form" class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="port-name">Full Name</label>
+                                <input type="text" id="port-name" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="port-logo">Logo / Brand Text</label>
+                                <input type="text" id="port-logo" class="form-input" placeholder="e.g. THIAGARAJAN.DEV">
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label" for="port-bio">Short Bio</label>
+                                <textarea id="port-bio" class="form-input" rows="3" placeholder="Explain what you do, your primary technologies, and your coding philosophy..."></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Choose Theme</label>
+                                <div class="theme-selector-grid">
+                                    <label class="theme-card active">
+                                        <input type="radio" name="port-theme" value="glassmorphic" checked>
+                                        <span class="theme-name">Glassmorphism Dark</span>
+                                        <span class="theme-desc">Glowing outlines & blur effects</span>
+                                    </label>
+                                    <label class="theme-card">
+                                        <input type="radio" name="port-theme" value="cyberpunk">
+                                        <span class="theme-name">Minimalist Cyberpunk</span>
+                                        <span class="theme-desc">Retro green terminal monospace</span>
+                                    </label>
+                                    <label class="theme-card">
+                                        <input type="radio" name="port-theme" value="clean">
+                                        <span class="theme-name">Modern Clean</span>
+                                        <span class="theme-desc">High contrast minimalist white</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <button type="submit" class="btn btn-primary btn-block">Compile & Export Portfolio</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Repos Selection Panel -->
+                    <div class="glass-card portfolio-repos-card">
+                        <h3 class="card-title">Select Featured Repositories</h3>
+                        <p class="muted-text mb-3">Check the projects you want to display on your portfolio landing page.</p>
+                        <div id="portfolio-repos-selection" class="selection-list">
+                            <!-- Injected checkboxes -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL 1: Secret Scan Results -->
+    <div id="scan-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="scan-modal-title">Secret Scan Audit</h3>
+                <button class="modal-close" onclick="closeModal('scan-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="scan-modal-body">
+                <!-- Scan results injected here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('scan-modal')">Close Audit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Commit README Modal -->
+    <div id="commit-modal" class="modal-overlay">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h3>Commit Changes to GitHub</h3>
+                <button class="modal-close" onclick="closeModal('commit-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="commit-msg-input">Commit Message:</label>
+                    <input type="text" id="commit-msg-input" class="form-input" value="docs: update README.md via GitHub Cleaner Suite">
+                </div>
+                <div class="alert alert-warning" style="margin-top:1rem;">
+                    <strong>Confirm Upload:</strong> This will commit directly to the repository's active default branch on GitHub.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('commit-modal')">Cancel</button>
+                <button class="btn btn-primary" id="confirm-commit-btn">Push Commit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Portfolio Success Modal -->
+    <div id="portfolio-modal" class="modal-overlay">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h3>Portfolio Created Successfully!</h3>
+                <button class="modal-close" onclick="closeModal('portfolio-modal')">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <span class="success-check">🎉</span>
+                <p class="mb-3">Your static portfolio website has been generated in the <strong>dist/</strong> folder in your workspace directory.</p>
+                <p class="muted-text">Includes images, stylesheets, and compiled repository contents.</p>
+            </div>
+            <div class="modal-footer flex-center">
+                <a href="" id="preview-portfolio-link" target="_blank" class="btn btn-primary">Open Live Local Preview</a>
+                <button class="btn btn-secondary" onclick="closeModal('portfolio-modal')">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Logic -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
